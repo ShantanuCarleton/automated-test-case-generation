@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AI use: written with Claude (Anthropic); see the AI use statement in the report. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>sysc5105</groupId>
+  <artifactId>p2-test-generation</artifactId>
+  <version>1.0</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.release>11</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <junit.version>5.10.2</junit.version>
+    <!-- DateHelper uses the JVM's default time zone and locale, so every test JVM gets the same ones
+         on any machine. JaCoCo adds its agent to argLine; PIT uses test.jvm.flags directly. -->
+    <test.jvm.flags>-Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA</test.jvm.flags>
+    <argLine>${test.jvm.flags}</argLine>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.12.1</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+
+      <!-- Structural coverage: ./mvnw test  ->  target/site/jacoco/index.html (+ jacoco.csv) -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.11</version>
+        <executions>
+          <execution>
+            <id>prepare-agent</id>
+            <goals><goal>prepare-agent</goal></goals>
+          </execution>
+          <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals><goal>report</goal></goals>
+            <configuration>
+              <!-- the Android stubs are scaffolding, not code under test -->
+              <excludes><exclude>android/**</exclude></excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Mutation testing: ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
+           -> target/pit-reports/index.html (+ mutations.csv) -->
+      <plugin>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-maven</artifactId>
+        <version>1.15.8</version>
+        <dependencies>
+          <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>1.2.1</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <targetClasses>
+            <param>Quadratic</param>
+            <param>com.fastaccess.tfl.helper.DateHelper*</param>
+          </targetClasses>
+          <targetTests>
+            <param>*Test</param>
+          </targetTests>
+          <!-- Every DateHelper method is tested except the Android dialog code (the two dialog
+               methods and their listeners), which needs the Android UI and cannot run on a plain JVM -->
+          <excludedMethods>
+            <param>datePickerDialog</param>
+            <param>timePickerDialog</param>
+            <param>onDateSet</param>
+            <param>onTimeSet</param>
+          </excludedMethods>
+          <outputFormats>
+            <param>HTML</param>
+            <param>CSV</param>
+          </outputFormats>
+          <timestampedReports>false</timestampedReports>
+          <!-- same time zone + locale as the tests, without the JaCoCo agent from the argLine property -->
+          <argLine>${test.jvm.flags}</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

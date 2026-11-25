@@ -1,0 +1,12 @@
+# AI use: written with Claude (Anthropic); see the AI use statement in the report.
+
+# build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
