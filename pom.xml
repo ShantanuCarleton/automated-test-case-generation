@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AI use: written with Claude (Anthropic); see the AI use statement in the report. -->
+<!-- AI use: written with AI. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -18,6 +18,10 @@
          on any machine. JaCoCo adds its agent to argLine; PIT uses test.jvm.flags directly. -->
     <test.jvm.flags>-Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA</test.jvm.flags>
     <argLine>${test.jvm.flags}</argLine>
+    <!-- Test modes. The default run leaves out the *FaultTest classes (tests kept because they reveal a
+         fault, so they fail on purpose): coverage, mutation and timing then use one passing suite.
+         The all-tests profile below runs them too. -->
+    <tests.excluded>**/*FaultTest.java</tests.excluded>
   </properties>
 
   <dependencies>
@@ -41,6 +45,12 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.2.5</version>
+        <configuration>
+          <excludes>
+            <exclude>**/*$*</exclude> <!-- surefire's own default: no nested classes -->
+            <exclude>${tests.excluded}</exclude>
+          </excludes>
+        </configuration>
       </plugin>
 
       <!-- Structural coverage: ./mvnw test  ->  target/site/jacoco/index.html (+ jacoco.csv) -->
@@ -86,6 +96,10 @@
           <targetTests>
             <param>*Test</param>
           </targetTests>
+          <!-- PIT needs a passing suite, so the fault-revealing tests are left out here too -->
+          <excludedTestClasses>
+            <param>*FaultTest</param>
+          </excludedTestClasses>
           <!-- Every DateHelper method is tested except the Android dialog code (the two dialog
                methods and their listeners), which needs the Android UI and cannot run on a plain JVM -->
           <excludedMethods>
@@ -105,4 +119,32 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- ./mvnw test -Pall-tests : runs EVERY test class, including the *FaultTest classes.
+         Each test runs in its own thread with a 30 s limit, so a test that never returns fails instead of
+         freezing the run, and failing tests don't stop the build: all outcomes and the JaCoCo report are
+         still produced. Not for timing: the per-test threads add overhead. -->
+    <profile>
+      <id>all-tests</id>
+      <properties>
+        <tests.excluded>**/NO_TEST_IS_EXCLUDED</tests.excluded>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <testFailureIgnore>true</testFailureIgnore>
+              <systemPropertyVariables>
+                <junit.jupiter.execution.timeout.default>30 s</junit.jupiter.execution.timeout.default>
+                <junit.jupiter.execution.timeout.thread.mode.default>SEPARATE_THREAD</junit.jupiter.execution.timeout.thread.mode.default>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
