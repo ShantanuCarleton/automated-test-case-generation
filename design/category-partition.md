@@ -67,8 +67,40 @@
 ### 1. Parameters and environment
 
 ### 2. Categories and choices
-| Parameter / environment | Category | Choices | Constraint |
-|---|---|---|---|
+| Block ID | Parameter | Characteristic | Block | Condition | Constraint | Value |
+|---|---|---|---|---|---|---|
+| D1 | input | C1 presence | null | `input == null` | `[error]` | `null` |
+| D2 | input | C1 presence | empty | `input.isEmpty()` | `[error]` | `""` |
+| D3 | input | C1 presence | non-empty | `input.length() > 0` | `[property Present]` | `"15/01/2020"` |
+| D4 | input | C2 structural match | matches pattern exactly | text matches sourceFormat | `[if Present] [property Parses]` | `"15/01/2020"` |
+| D5 | input | C2 structural match | matches with trailing junk | pattern matches a prefix, extra chars follow | `[if Present] [property Parses]` | `"15/01/2020XYZ"` |
+| D6 | input | C2 structural match | structure disagrees with sourceFormat | separator or field order differs | `[if Present]` | `"15-01-2020"` |
+| D7 | input | C2 structural match | not a date at all | no date-like content | `[error]` | `"hello"` |
+| D8 | input | C3 field validity | all fields in range | — | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
+| D9 | input | C3 field validity | day out of range for month | day > days in that month | `[if Parses and !TimeOnly]` | `"32/01/2020"` |
+| D10 | input | C3 field validity | month out of range | month > 12 | `[if Parses and !TimeOnly]` | `"2020-13-45"` |
+| D11 | input | C4 calendar-special | ordinary date | not special | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
+| D12 | input | C4 calendar-special | leap day, leap year | 29 Feb in a leap year | `[if Parses and !TimeOnly]` | `"29/02/2020"` |
+| D13 | input | C4 calendar-special | 29 Feb, non-leap year | 29 Feb in a non-leap year | `[if Parses and !TimeOnly]` | `"29/02/2021"` |
+| D14 | input | C4 calendar-special | DST transition day | clocks change that day | `[if Parses and !TimeOnly]` | `"08/03/2026"` |
+| D15 | input | C5 year width in text | 2-digit | year written as 2 digits | `[if Parses and !TimeOnly]` | `"15/01/20"` |
+| D16 | input | C5 year width in text | 4-digit | year written as 4 digits | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
+| D17 | sourceFormat | C6 separator | dash | pattern uses `-` | `[if !TimeOnly]` | `D_DDMMYYYY` |
+| D18 | sourceFormat | C6 separator | slash | pattern uses `/` | `[if !TimeOnly]` | `S_DDMMYYYY` |
+| D19 | sourceFormat | C7 year field | 2-digit (`yy`) | pattern contains `yy` | `[if !TimeOnly]` | `D_YYMMDD` |
+| D20 | sourceFormat | C7 year field | 4-digit (`yyyy`) | pattern contains `yyyy` | `[if !TimeOnly]` | `D_YYYYMMDD` |
+| D21 | sourceFormat | C8 month style | numeric (`MM`) | pattern contains `MM` | `[if !TimeOnly]` | `D_YYYYMMDD` |
+| D22 | sourceFormat | C8 month style | name (`MMM`) | pattern contains `MMM` | `[if !TimeOnly]` | `D_DDMMYYYY_N` |
+| D23 | sourceFormat | C9 field order | year-first | year precedes day | `[if !TimeOnly]` | `D_YYYYMMDD` |
+| D24 | sourceFormat | C9 field order | day-first | day precedes year | `[if !TimeOnly]` | `D_DDMMYYYY` |
+| D25 | sourceFormat | C10 time component | date only | no time fields | — | `S_DDMMYYYY` |
+| D26 | sourceFormat | C10 time component | date + hh:mm + AM/PM | — | — | `S_DDMMYYYYHHMMA` |
+| D27 | sourceFormat | C10 time component | date + hh:mm:ss + AM/PM | — | — | `S_DDMMYYYYHHMMSSA` |
+| D28 | sourceFormat | C10 time component | time only | no date fields | `[property TimeOnly]` | `HHMMA` |
+| D29 | (source, target) | C11 relationship | identical | target == source | `[if Parses]` | `S_DDMMYYYY → S_DDMMYYYY` |
+| D30 | (source, target) | C11 relationship | different, same fields | both carry the same field set | `[if Parses]` | `S_DDMMYYYY → D_YYYYMMDD` |
+| D31 | (source, target) | C11 relationship | target has fewer fields (lossy) | source has time, target does not | `[if Parses]` | `S_DDMMYYYYHHMMA → S_DDMMYYYY` |
+| D32 | (source, target) | C11 relationship | target has more fields (filled) | target has time, source does not | `[if Parses]` | `S_DDMMYYYY → S_DDMMYYYYHHMMA` |
 
 ### 3. Test frames
 

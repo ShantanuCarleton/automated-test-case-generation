@@ -20,8 +20,10 @@
     <argLine>${test.jvm.flags}</argLine>
     <!-- Test modes. The default run leaves out the *FaultTest classes (tests kept because they reveal a
          fault, so they fail on purpose): coverage, mutation and timing then use one passing suite.
-         The all-tests profile below runs them too. -->
+         It also leaves out the *EnvironmentTest classes (checks of the test setup, not of the programs),
+         so they add nothing to the numbers. The all-tests profile below runs both. -->
     <tests.excluded>**/*FaultTest.java</tests.excluded>
+    <tests.excluded.setup>**/*EnvironmentTest.java</tests.excluded.setup>
   </properties>
 
   <dependencies>
@@ -49,6 +51,7 @@
           <excludes>
             <exclude>**/*$*</exclude> <!-- surefire's own default: no nested classes -->
             <exclude>${tests.excluded}</exclude>
+            <exclude>${tests.excluded.setup}</exclude>
           </excludes>
         </configuration>
       </plugin>
@@ -96,12 +99,12 @@
           <targetTests>
             <param>*Test</param>
           </targetTests>
-          <!-- PIT needs a passing suite, so the fault-revealing tests are left out here too -->
+          <!-- PIT needs a passing suite, so the fault-revealing tests are left out here too,
+               and so are the setup checks -->
           <excludedTestClasses>
             <param>*FaultTest</param>
+            <param>*EnvironmentTest</param>
           </excludedTestClasses>
-          <!-- Every DateHelper method is tested except the Android dialog code (the two dialog
-               methods and their listeners), which needs the Android UI and cannot run on a plain JVM -->
           <excludedMethods>
             <param>datePickerDialog</param>
             <param>timePickerDialog</param>
@@ -121,7 +124,7 @@
   </build>
 
   <profiles>
-    <!-- ./mvnw test -Pall-tests : runs EVERY test class, including the *FaultTest classes.
+    <!-- ./mvnw test -Pall-tests : runs EVERY test class, including the *FaultTest and *EnvironmentTest classes.
          Each test runs in its own thread with a 30 s limit, so a test that never returns fails instead of
          freezing the run, and failing tests don't stop the build: all outcomes and the JaCoCo report are
          still produced. Not for timing: the per-test threads add overhead. -->
@@ -129,6 +132,7 @@
       <id>all-tests</id>
       <properties>
         <tests.excluded>**/NO_TEST_IS_EXCLUDED</tests.excluded>
+        <tests.excluded.setup>**/NO_TEST_IS_EXCLUDED</tests.excluded.setup>
       </properties>
       <build>
         <plugins>
