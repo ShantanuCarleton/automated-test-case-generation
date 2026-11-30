@@ -53,14 +53,64 @@
 | B41 | (a, b, c) | precision of b*b−4ac | 4ac significant next to b*b | b\*b - 4\*a\*c != b\*b | - | 1, 5, 6 |
 | B42 | (a, b, c) | complex real part | zero | -b/2a comes to 0 | [if DiscNeg and ZeroB] | 1, 0, 5 |
 | B43 | (a, b, c) | complex real part | non-zero | -b/2a does not come to 0 | [if DiscNeg and !ZeroB] | -1, 2, -3 |
-| B44 | (a, b, c) | complex imaginary part | exactly 1 | comes to 1 | [if DiscNeg] | 1, 0, 1 |
-| B45 | (a, b, c) | complex imaginary part | other | sqrt(-disc)/(2a) does not come to 1 | [if DiscNeg] | 1, 0, 5 |
+
 
 ### 3. Test frames
+
+**Criterion:** Base Choice (BCC). 
+
+**Base frame (happy path - two distinct real roots from ordinary coefficients):**
+ B1 · B11 · B19 · B25 (a) · B4 · B14 · B21 · B29 (b) · B7 · B17 · B23 · B33 (c) · B37 · B41
+ values `(1, 5, 6)`
+
+| Frame | Varied block | Blocks | Values (a, b, c) | Revision |
+|---|---|---|---|---|
+| F1 | (base) | B1·B11·B19·B25·B4·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `1, 5, 6` | - |
+| F2 | B1 - B2 | B2·B11·B19·B25·B4·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `-1, 5, 6` | - |
+| F3 | B11 - B10 | B1·B10·B20·B25·B4·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `0.005, 5, 6` | B19-B20: no whole number lies in (0, 0.01) |
+| F4 | B11 - B12 | B1·B12·B19·B25·B4·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `5000, 1000, 40` | b, c values raised within their base blocks to keep the discriminant positive |
+| F5 | B19 - B20 | B1·B11·B20·B25·B4·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `0.5, 5, 6` | - |
+| F6 | B4 - B5 | B1·B11·B19·B25·B5·B14·B21·B29·B7·B17·B23·B33·B37·B41 | `1, -5, 6` | - |
+| F7 | B4 - B6 | B1·B11·B19·B25·B6·B29·B8·B17·B23·B33·B37·B41 | `1, 0, -6` | B14, B21 drop out [if !ZeroB], B7-B8 because b=0 makes disc = −4ac, so a positive discriminant needs c < 0 |
+| F8 | B14 - B13 | B1·B11·B19·B25·B13·B22·B29·B16·B24·B33·B37·B41 | `1, 0.002, 4e-7` | B21-B22 and B23-B24: no whole number is "small". B17-B16: with b² ≈ 4e−6, a positive discriminant requires 4ac < 4e−6, so c must be small |
+| F9 | B14 - B15 | B1·B11·B19·B25·B4·B15·B21·B29·B7·B17·B23·B33·B37·B41 | `1, 2000, 6` | - |
+| F10 | B21 - B22 | B1·B11·B19·B25·B4·B14·B22·B29·B7·B17·B23·B33·B37·B41 | `1, 5.5, 6` | - |
+| F11 | B7 - B8 | B1·B11·B19·B25·B4·B14·B21·B29·B8·B17·B23·B33·B37·B41 | `1, 5, -6` | - |
+| F12 | B7 - B9 | B1·B11·B19·B25·B4·B14·B21·B29·B9·B33·B40 | `1, 5, 0` | B17, B23 drop out [if !ZeroC]. No discriminant block is reachable |
+| F13 | B17 - B16 | B1·B11·B19·B25·B4·B14·B21·B29·B7·B16·B24·B33·B37·B41 | `1, 5, 0.004` | B23-B24: no whole number is "small" |
+| F14 | B17 - B18 | B1·B11·B19·B25·B4·B14·B21·B29·B7·B18·B23·B33·B37·B41 | `1, 200, 4000` | b value raised within B14 to keep the discriminant positive |
+| F15 | B23 - B24 | B1·B11·B19·B25·B4·B14·B21·B29·B7·B17·B24·B33·B37·B41 | `1, 5, 5.5` | value chosen so b² > 4ac |
+| F16 | B37 - B38 | B1·B11·B19·B25·B4·B14·B21·B29·B7·B17·B23·B33·B38·B41·B43 | `1, 5, 10` | B43 activate: [if DiscNeg] |
+| F17 | B37 - B39 | B1·B11·B19·B25·B4·B14·B21·B29·B7·B17·B23·B33·B39·B41 | `1, 4, 4` | - |
+| F18 | B43 - B42 | B1·B11·B19·B25·B6·B29·B7·B17·B23·B33·B38·B41·B42 | `1, 0, 5` | B42 is [if DiscNeg and ZeroB], so b must become B6, B14, B21 drop out |
+
+
+#### F12: c = 0 cannot be combined with any discriminant block
+ 
+When c is zero, `4 * a * c` is exactly zero, so the discriminant is `b*b - 0`, which is exactly `b*b`. The guard checks `discriminant == b*b` and throws before the sign of the discriminant is ever looked at.
+
+#### Uncombined blocks
+ 
+Blocks marked `[error]` or `[single]` are not mixed with blocks from other characteristics. Each one gives a single test, with the other two coefficients left at ordinary base values.
+ 
+| Case | Block | Values (a, b, c) | Marked |
+|---|---|---|---|
+| E1 | B3 | `0, 2, 3` | [error] |
+| E2 | B26 | `NaN, 5, 6` | [error] |
+| E3 | B30 | `1, NaN, 6` | [error] |
+| E4 | B34 | `1, 5, NaN` | [error] |
+| S1 | B27 | `+Infinity, 5, 6` | [single] |
+| S2 | B28 | `-Infinity, 5, 6` | [single] |
+| S3 | B31 | `1, +Infinity, 6` | [single] |
+| S4 | B32 | `1, -Infinity, 6` | [single] |
+| S5 | B35 | `1, 5, +Infinity` | [single] |
+| S6 | B36 | `1, 5, -Infinity` | [single] |
+| S7 | B40 | `1e-10, 1e8, 1` | [single] |
 
 ### 4. Test cases
 | Frame | Inputs | Expected output |
 |---|---|---|
+
 
 ## DateHelper (scope A: conversion methods)
 
@@ -76,7 +126,7 @@
 | D5 | input | C2 structural match | matches with trailing junk | pattern matches a prefix, extra chars follow | `[if Present] [property Parses]` | `"15/01/2020XYZ"` |
 | D6 | input | C2 structural match | structure disagrees with sourceFormat | separator or field order differs | `[if Present]` | `"15-01-2020"` |
 | D7 | input | C2 structural match | not a date at all | no date-like content | `[error]` | `"hello"` |
-| D8 | input | C3 field validity | all fields in range | — | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
+| D8 | input | C3 field validity | all fields in range | - | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
 | D9 | input | C3 field validity | day out of range for month | day > days in that month | `[if Parses and !TimeOnly]` | `"32/01/2020"` |
 | D10 | input | C3 field validity | month out of range | month > 12 | `[if Parses and !TimeOnly]` | `"2020-13-45"` |
 | D11 | input | C4 calendar-special | ordinary date | not special | `[if Parses and !TimeOnly]` | `"15/01/2020"` |
@@ -93,14 +143,14 @@
 | D22 | sourceFormat | C8 month style | name (`MMM`) | pattern contains `MMM` | `[if !TimeOnly]` | `D_DDMMYYYY_N` |
 | D23 | sourceFormat | C9 field order | year-first | year precedes day | `[if !TimeOnly]` | `D_YYYYMMDD` |
 | D24 | sourceFormat | C9 field order | day-first | day precedes year | `[if !TimeOnly]` | `D_DDMMYYYY` |
-| D25 | sourceFormat | C10 time component | date only | no time fields | — | `S_DDMMYYYY` |
-| D26 | sourceFormat | C10 time component | date + hh:mm + AM/PM | — | — | `S_DDMMYYYYHHMMA` |
-| D27 | sourceFormat | C10 time component | date + hh:mm:ss + AM/PM | — | — | `S_DDMMYYYYHHMMSSA` |
+| D25 | sourceFormat | C10 time component | date only | no time fields | - | `S_DDMMYYYY` |
+| D26 | sourceFormat | C10 time component | date + hh:mm + AM/PM | - | - | `S_DDMMYYYYHHMMA` |
+| D27 | sourceFormat | C10 time component | date + hh:mm:ss + AM/PM | - | - | `S_DDMMYYYYHHMMSSA` |
 | D28 | sourceFormat | C10 time component | time only | no date fields | `[property TimeOnly]` | `HHMMA` |
-| D29 | (source, target) | C11 relationship | identical | target == source | `[if Parses]` | `S_DDMMYYYY → S_DDMMYYYY` |
-| D30 | (source, target) | C11 relationship | different, same fields | both carry the same field set | `[if Parses]` | `S_DDMMYYYY → D_YYYYMMDD` |
-| D31 | (source, target) | C11 relationship | target has fewer fields (lossy) | source has time, target does not | `[if Parses]` | `S_DDMMYYYYHHMMA → S_DDMMYYYY` |
-| D32 | (source, target) | C11 relationship | target has more fields (filled) | target has time, source does not | `[if Parses]` | `S_DDMMYYYY → S_DDMMYYYYHHMMA` |
+| D29 | (source, target) | C11 relationship | identical | target == source | `[if Parses]` | `S_DDMMYYYY - S_DDMMYYYY` |
+| D30 | (source, target) | C11 relationship | different, same fields | both carry the same field set | `[if Parses]` | `S_DDMMYYYY - D_YYYYMMDD` |
+| D31 | (source, target) | C11 relationship | target has fewer fields (lossy) | source has time, target does not | `[if Parses]` | `S_DDMMYYYYHHMMA - S_DDMMYYYY` |
+| D32 | (source, target) | C11 relationship | target has more fields (filled) | target has time, source does not | `[if Parses]` | `S_DDMMYYYY - S_DDMMYYYYHHMMA` |
 
 ### 3. Test frames
 
