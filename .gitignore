@@ -1,5 +1,7 @@
 # build output
 target/
+results/**/jacoco/
+results/**/pit-reports/
 
 # IDE files
 .idea/
