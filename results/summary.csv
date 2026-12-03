@@ -1,0 +1,5 @@
+program,technique,test_classes,tests,skipped,failures,errors,branches_covered,branches_total,branch_coverage_pct,lines_covered,lines_total,line_coverage_pct,mutants,killed,timed_out,non_viable,memory_error,run_error,survived,no_coverage,mutation_score_pct,test_strength_pct,time_runs,time_mean_s,time_sd_s,time_min_s,time_max_s,note
+quadratic,pairwise,QuadraticPairwiseTest,7,0,0,0,19,34,55.9,33,73,45.2,60,35,1,0,0,0,6,18,60.0,85.7,5,0.056,0.0068,0.047,0.063,
+datehelper,pairwise,DateHelperConversionPairwiseTest DateHelperGapPairwiseTest,20,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.060,0.0041,0.056,0.065,
+quadratic,cp,QuadraticCategoryPartitionTest,27,4,0,0,22,34,64.7,36,73,49.3,60,36,3,0,0,0,4,17,65.0,90.7,5,0.063,0.0016,0.061,0.065,
+datehelper,cp,DateHelperCategoryPartitionTest DateHelperBetweenDatesCategoryPartitionTest,19,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.058,0.0022,0.055,0.061,

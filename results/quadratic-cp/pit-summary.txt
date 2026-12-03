@@ -5,26 +5,6 @@
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
-[INFO] --- clean:3.2.0:clean (default-clean) @ p2-test-generation ---
-[INFO] Deleting C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target
-[INFO] 
-[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ p2-test-generation ---
-[INFO] argLine set to "-javaagent:C:\\Users\\shant\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\shant\\Projects\\Learning\\software-testing 5105\\p2-repo\\target\\jacoco.exec" -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-[INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ p2-test-generation ---
-[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\main\resources
-[INFO] 
-[INFO] --- compiler:3.12.1:compile (default-compile) @ p2-test-generation ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 10 source files with javac [debug release 11] to target\classes
-[INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ p2-test-generation ---
-[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\test\resources
-[INFO] 
-[INFO] --- compiler:3.12.1:testCompile (default-testCompile) @ p2-test-generation ---
-[INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 5 source files with javac [debug release 11] to target\test-classes
-[INFO] 
 [INFO] --- pitest:1.15.8:mutationCoverage (default-cli) @ p2-test-generation ---
 [INFO] Root dir is : C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo
 [INFO] Found plugin : Default csv report plugin
@@ -73,16 +53,16 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-5:07:37 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-5:07:37 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
-5:07:38 p.m. PIT >> INFO : Sending 1 test classes to minion
-5:07:38 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|/-\5:07:38 p.m. PIT >> INFO : Calculated coverage in 1 seconds.
-5:07:38 p.m. PIT >> INFO : Created 1 mutation test units
-5:07:42 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-5:07:47 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-5:07:51 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-/5:07:51 p.m. PIT >> INFO : Completed in 13 seconds
+4:04:22 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+4:04:22 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
+4:04:23 p.m. PIT >> INFO : Sending 1 test classes to minion
+4:04:23 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\4:04:23 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
+4:04:23 p.m. PIT >> INFO : Created 1 mutation test units
+4:04:27 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+4:04:31 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+4:04:35 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+/4:04:35 p.m. PIT >> INFO : Completed in 12 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -127,11 +107,11 @@
 ================================================================================
 > pre-scan for mutations : < 1 second
 > scan classpath : < 1 second
-> coverage and dependency analysis : 1 seconds
+> coverage and dependency analysis : < 1 second
 > build mutation tests : < 1 second
 > run mutation analysis : 12 seconds
 --------------------------------------------------------------------------------
-> Total  : 13 seconds
+> Total  : 12 seconds
 --------------------------------------------------------------------------------
 ================================================================================
 - Statistics
@@ -144,6 +124,6 @@ Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  16.228 s
-[INFO] Finished at: 2026-12-01T17:07:51-05:00
+[INFO] Total time:  13.975 s
+[INFO] Finished at: 2026-12-03T16:04:35-05:00
 [INFO] ------------------------------------------------------------------------

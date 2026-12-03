@@ -5,26 +5,6 @@
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
-[INFO] --- clean:3.2.0:clean (default-clean) @ p2-test-generation ---
-[INFO] Deleting C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target
-[INFO] 
-[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ p2-test-generation ---
-[INFO] argLine set to "-javaagent:C:\\Users\\shant\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\shant\\Projects\\Learning\\software-testing 5105\\p2-repo\\target\\jacoco.exec" -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-[INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ p2-test-generation ---
-[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\main\resources
-[INFO] 
-[INFO] --- compiler:3.12.1:compile (default-compile) @ p2-test-generation ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 10 source files with javac [debug release 11] to target\classes
-[INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ p2-test-generation ---
-[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\test\resources
-[INFO] 
-[INFO] --- compiler:3.12.1:testCompile (default-testCompile) @ p2-test-generation ---
-[INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 9 source files with javac [debug release 11] to target\test-classes
-[INFO] 
 [INFO] --- pitest:1.15.8:mutationCoverage (default-cli) @ p2-test-generation ---
 [INFO] Root dir is : C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo
 [INFO] Found plugin : Default csv report plugin
@@ -73,13 +53,13 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-8:37:56 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-8:37:56 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
-8:37:56 p.m. PIT >> INFO : Sending 2 test classes to minion
-8:37:56 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\8:37:56 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
-8:37:56 p.m. PIT >> INFO : Created 1 mutation test units
-/8:37:57 p.m. PIT >> INFO : Completed in 1 seconds
+4:05:04 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+4:05:04 p.m. PIT >> INFO : Created 2 mutation test units in pre scan
+4:05:04 p.m. PIT >> INFO : Sending 2 test classes to minion
+4:05:04 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\4:05:04 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
+4:05:04 p.m. PIT >> INFO : Created 2 mutation test units
+/-4:05:06 p.m. PIT >> INFO : Completed in 1 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -102,8 +82,8 @@
 > NO_COVERAGE 0 
 --------------------------------------------------------------------------------
 > org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
->> Generated 19 Killed 4 (21%)
-> KILLED 4 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+>> Generated 20 Killed 5 (25%)
+> KILLED 5 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
 > MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
 > NO_COVERAGE 15 
 --------------------------------------------------------------------------------
@@ -120,21 +100,21 @@
 > scan classpath : < 1 second
 > coverage and dependency analysis : < 1 second
 > build mutation tests : < 1 second
-> run mutation analysis : < 1 second
+> run mutation analysis : 1 seconds
 --------------------------------------------------------------------------------
 > Total  : 1 seconds
 --------------------------------------------------------------------------------
 ================================================================================
 - Statistics
 ================================================================================
->> Line Coverage (for mutated classes only): 19/83 (23%)
->> Generated 37 mutations Killed 8 (22%)
+>> Line Coverage (for mutated classes only): 43/107 (40%)
+>> Generated 38 mutations Killed 9 (24%)
 >> Mutations with no coverage 29. Test strength 100%
->> Ran 8 tests (0.22 tests per mutation)
+>> Ran 10 tests (0.26 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.650 s
-[INFO] Finished at: 2026-12-01T20:37:57-05:00
+[INFO] Total time:  3.251 s
+[INFO] Finished at: 2026-12-03T16:05:06-05:00
 [INFO] ------------------------------------------------------------------------
