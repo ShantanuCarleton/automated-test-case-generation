@@ -1,3 +1,5 @@
+AI use: the table layout and the notes were drafted with Claude. 
+
 # Category-partition design
 
 ## Quadratic (`Quadratic.solveQuadratic(a, b, c)`)
@@ -129,9 +131,12 @@ Blocks marked [error] or [single] are not mixed with blocks from other character
 | F17 | 1 | 4 | 4 | 0 | x1 = -2 (one line only) |
 | F18 | 1 | 0 | 4 | -16 | x1 = 2i / x2 = -2i |
 
+
+
+
 ## DateHelper (convert)
 
-convert(input, sourceFormat, targetFormat)
+parseDate(input, sourceFormat) | getDesiredFormat(targetFormat, timestamp)
 
 ### 1. Parameters and environment
 - input, sourceFormat, targetFormat
@@ -187,7 +192,7 @@ convert(input, sourceFormat, targetFormat)
 | F3 | 32/01/2020 | S_DDMMYYYY | D_YYYYMMDD | rejected - January has 31 days |
 | F4 | 15/13/2020 | S_DDMMYYYY | D_YYYYMMDD | rejected - there is no month 13 |
 | F5 | 15/01/20 | S_DDMMyy | D_YYYYMMDD | 2020-01-15 |
-| F6 | 15-Jan-2020 | D_DDMMYYYY_N | D_YYYYMMDD | 2020-01-15 |
+| F6 | 15-Jan.-2020 | D_DDMMYYYY_N | D_YYYYMMDD | 2020-01-15 |
 | F7 | 15/01/2020, 02:30p.m. | S_DDMMYYYYHHMMA | D_YYYYMMDDHHMMA | 2020-01-15, 02:30p.m. |
 | F8 | 15/01/2020 | S_DDMMYYYY | S_DDMMYYYY | 15/01/2020 |
 | F9 | 15/01/2020, 02:30p.m. | S_DDMMYYYYHHMMA | S_DDMMYYYY | 15/01/2020 |
@@ -195,3 +200,95 @@ convert(input, sourceFormat, targetFormat)
 | E1 | null | S_DDMMYYYY | D_YYYYMMDD | rejected - no input |
 | E2 | "" | S_DDMMYYYY | D_YYYYMMDD | rejected - no input |
 | E3 | 15-01-2020 | S_DDMMYYYY | D_YYYYMMDD | rejected - dashes against a slash pattern |
+
+
+
+## DateHelper (gap between two dates)
+
+Covers `getDaysBetweenTwoDate`, `getHoursBetweenTwoDate` and
+`getMinutesBetweenTwoDates`.
+
+### 1. Parameters and environment
+- Input: old, newDate, dateFormats
+- Output: a count of whole units, or null
+- Environment: default timezone and locale (America/Toronto, en_CA)
+
+**Sign convention.** The specification does not say which way round the
+difference is taken. This model assumes `old - new`, so the base case is negative.
+
+**Daylight saving.** The pinned timezone observes daylight saving, so a
+calendar day is not always 24 hours. That is a property of the environment, not
+of the program.
+
+### 2. Categories and choices
+| Block ID | Parameter | Characteristic | Block | Constraint |
+|---|---|---|---|---|
+| G1 | old | parseability | parseable | - |
+| G2 | old | parseability | null | [error] |
+| G3 | old | parseability | does not match the format | [error] |
+| G4 | newDate | parseability | parseable | - |
+| G5 | newDate | parseability | null | [error] |
+| G6 | newDate | parseability | does not match the format | [error] |
+| G7 | (old, newDate) | ordering | old is the later of the two | - |
+| G8 | (old, newDate) | ordering | both are the same instant | - |
+| G9 | (old, newDate) | ordering | old is the earlier of the two | - |
+| G10 | (old, newDate) | size of the gap, ignoring sign | several whole units | - |
+| G11 | (old, newDate) | size of the gap, ignoring sign | exactly one unit | - |
+| G12 | (old, newDate) | size of the gap, ignoring sign | less than one unit | - |
+| G13 | dateFormats | format kind | date only | - |
+| G14 | dateFormats | format kind | date and time | - |
+| G15 | (old, newDate) | daylight saving | the gap does not cross a change | - |
+| G16 | (old, newDate) | daylight saving | the gap crosses a change | [single] |
+| G17 | method | unit requested | days | - |
+| G18 | method | unit requested | hours | - |
+| G19 | method | unit requested | minutes | - |
+
+### 3. Test frames
+
+**Criterion:** Base Choice (BCC).
+
+**Base choice blocks** - two dates nine days apart, written date-only, asking for days:
+> G1 · G4 · G9 · G10 · G13 · G15 · G17
+
+| Frame | Varied block | Blocks |
+|---|---|---|
+| H1 | none (base) | G1·G4·G9·G10·G13·G15·G17 |
+| H2 | G9 - G8 | G1·G4·G8·G12·G13·G15·G17 |
+| H3 | G9 - G7 | G1·G4·G7·G10·G13·G15·G17 |
+| H4 | G10 - G11 | G1·G4·G9·G11·G13·G15·G17 |
+| H5 | G10 - G12 | G1·G4·G9·G12·G14·G15·G17 |
+| H6 | G13 - G14 | G1·G4·G9·G10·G14·G15·G17 |
+| H7 | G17 - G18 | G1·G4·G9·G10·G13·G15·G18 |
+| H8 | G17 - G19 | G1·G4·G9·G10·G13·G15·G19 |
+
+
+#### Uncombined blocks
+| Case | Block | Marked |
+|---|---|---|
+| S1 | G16 | [single] |
+| E1 | G2 | [error] |
+| E2 | G3 | [error] |
+| E3 | G5 | [error] |
+| E4 | G6 | [error] |
+
+### 4. Test cases
+| Case | old | newDate | format | method | Expected |
+|---|---|---|---|---|---|
+| H1 | 01/01/2020 | 10/01/2020 | S_DDMMYYYY | days | -9 |
+| H2 | 01/01/2020 | 01/01/2020 | S_DDMMYYYY | days | 0 |
+| H3 | 10/01/2020 | 01/01/2020 | S_DDMMYYYY | days | 9 |
+| H4 | 01/01/2020 | 02/01/2020 | S_DDMMYYYY | days | -1 |
+| H5 | 01/01/2020, 12:00p.m. | 01/01/2020, 06:00p.m. | S_DDMMYYYYHHMMA | days | 0 |
+| H6 | 01/01/2020, 12:00p.m. | 10/01/2020, 12:00p.m. | S_DDMMYYYYHHMMA | days | -9 |
+| H7 | 01/01/2020 | 10/01/2020 | S_DDMMYYYY | hours | -216 |
+| H8 | 01/01/2020 | 10/01/2020 | S_DDMMYYYY | minutes | -12960 |
+| S1 | 08/03/2020 | 09/03/2020 | S_DDMMYYYY | days | -1 |
+| E1 | null | 10/01/2020 | S_DDMMYYYY | days | rejected |
+| E2 | 01-01-2020 | 10/01/2020 | S_DDMMYYYY | days | rejected |
+| E3 | 01/01/2020 | null | S_DDMMYYYY | days | rejected |
+| E4 | 01/01/2020 | 10-01-2020 | S_DDMMYYYY | days | rejected |
+
+Where the numbers come from: nine days between 1 and 10 January; one day between
+1 and 2 January; six hours is less than a day so it truncates to zero; 9 x 24 =
+216 hours; 216 x 60 = 12960 minutes. S1 spans 8 March 2020, when the clocks go
+forward in Toronto, so those two calendar days are 23 hours apart.

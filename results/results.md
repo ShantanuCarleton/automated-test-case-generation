@@ -24,11 +24,11 @@ gave 0% and 87%.
 
 | Program | Technique | Tests | Branch coverage | Mutation score | Test strength | Survived | Suite time | Faults found |
 |---|---|---|---|---|---|---|---|---|
-| Quadratic | Category-partition | 23 | 87% (solveQuadratic)/ 64% (Quadratic class) | 65% (39/60) | 91% | 4 | 0.092 s | 2 |
+| Quadratic | Category-partition | 23 | 87% (solveQuadratic)/ 64% (Quadratic class) | 65% (39/60) | 91% | 4 | 0.092s | 2 |
 | Quadratic | Pairwise | | | | | | | |
 | Quadratic | Metamorphic | | | | | | | |
 | Quadratic | All three combined | | | | | | | |
-| DateHelper | Category-partition | | | | | | | |
+| DateHelper | Category-partition | 19 | n/a method / 0% class | 22% (8/37) | 100% | 0 | 0.081s | 3 |
 | DateHelper | Pairwise | | | | | | | |
 | DateHelper | Metamorphic | | | | | | | |
 | DateHelper | All three combined | | | | | | | |
