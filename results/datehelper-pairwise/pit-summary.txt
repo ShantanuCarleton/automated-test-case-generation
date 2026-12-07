@@ -53,13 +53,13 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-3:29:43 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-3:29:44 p.m. PIT >> INFO : Created 2 mutation test units in pre scan
-3:29:44 p.m. PIT >> INFO : Sending 2 test classes to minion
-3:29:44 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|3:29:44 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
-3:29:44 p.m. PIT >> INFO : Created 2 mutation test units
-/-3:29:45 p.m. PIT >> INFO : Completed in 1 seconds
+9:38:57 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+9:38:57 p.m. PIT >> INFO : Created 2 mutation test units in pre scan
+9:38:57 p.m. PIT >> INFO : Sending 2 test classes to minion
+9:38:57 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|9:38:57 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
+9:38:57 p.m. PIT >> INFO : Created 2 mutation test units
+/-9:38:59 p.m. PIT >> INFO : Completed in 1 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -115,6 +115,6 @@ Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.493 s
-[INFO] Finished at: 2026-12-03T15:29:45-05:00
+[INFO] Total time:  3.198 s
+[INFO] Finished at: 2026-12-06T21:38:59-05:00
 [INFO] ------------------------------------------------------------------------

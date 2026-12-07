@@ -27,7 +27,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running QuadraticCategoryPartitionTest
-[WARNING] Tests run: 27, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.079 s -- in QuadraticCategoryPartitionTest
+[WARNING] Tests run: 27, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.096 s -- in QuadraticCategoryPartitionTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -40,6 +40,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.020 s
-[INFO] Finished at: 2026-12-03T16:04:20-05:00
+[INFO] Total time:  2.188 s
+[INFO] Finished at: 2026-12-06T21:36:19-05:00
 [INFO] ------------------------------------------------------------------------

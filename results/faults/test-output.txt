@@ -1,0 +1,507 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< sysc5105:p2-test-generation >---------------------
+[INFO] Building p2-test-generation 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ p2-test-generation ---
+[INFO] Deleting C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ p2-test-generation ---
+[INFO] argLine set to "-javaagent:C:\\Users\\shant\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\shant\\Projects\\Learning\\software-testing 5105\\p2-repo\\target\\jacoco.exec" -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ p2-test-generation ---
+[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.12.1:compile (default-compile) @ p2-test-generation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug release 11] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ p2-test-generation ---
+[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.12.1:testCompile (default-testCompile) @ p2-test-generation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug release 11] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ p2-test-generation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running DateHelperBetweenDatesCategoryPartitionFaultTest
+java.text.ParseException: Unparseable date: "10-01-2020"
+	at java.base/java.text.DateFormat.parse(DateFormat.java:395)
+	at com.fastaccess.tfl.helper.DateHelper.getDaysBetweenTwoDate(DateHelper.java:169)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.lambda$e4_newDoesNotMatch$1(DateHelperBetweenDatesCategoryPartitionFaultTest.java:28)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.e4_newDoesNotMatch(DateHelperBetweenDatesCategoryPartitionFaultTest.java:27)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.api.AssertTimeoutPreemptively.lambda$submitTask$3(AssertTimeoutPreemptively.java:95)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+java.text.ParseException: Unparseable date: "01-01-2020"
+	at java.base/java.text.DateFormat.parse(DateFormat.java:395)
+	at com.fastaccess.tfl.helper.DateHelper.getDaysBetweenTwoDate(DateHelper.java:168)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.lambda$e2_oldDoesNotMatch$0(DateHelperBetweenDatesCategoryPartitionFaultTest.java:21)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.e2_oldDoesNotMatch(DateHelperBetweenDatesCategoryPartitionFaultTest.java:20)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.api.AssertTimeoutPreemptively.lambda$submitTask$3(AssertTimeoutPreemptively.java:95)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.101 s <<< FAILURE! -- in DateHelperBetweenDatesCategoryPartitionFaultTest
+[ERROR] DateHelperBetweenDatesCategoryPartitionFaultTest.e4_newDoesNotMatch -- Time elapsed: 0.054 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.e4_newDoesNotMatch(DateHelperBetweenDatesCategoryPartitionFaultTest.java:27)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperBetweenDatesCategoryPartitionFaultTest.e2_oldDoesNotMatch -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.e2_oldDoesNotMatch(DateHelperBetweenDatesCategoryPartitionFaultTest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperBetweenDatesCategoryPartitionFaultTest.s1_daylightSaving -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <-1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:639)
+	at DateHelperBetweenDatesCategoryPartitionFaultTest.s1_daylightSaving(DateHelperBetweenDatesCategoryPartitionFaultTest.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] Running DateHelperCategoryPartitionFaultTest
+java.text.ParseException: Unparseable date: ""
+	at java.base/java.text.DateFormat.parse(DateFormat.java:395)
+	at com.fastaccess.tfl.helper.DateHelper.parseDate(DateHelper.java:230)
+	at DateHelperCategoryPartitionFaultTest.convert(DateHelperCategoryPartitionFaultTest.java:12)
+	at DateHelperCategoryPartitionFaultTest.lambda$e2_empty_input$0(DateHelperCategoryPartitionFaultTest.java:18)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.e2_empty_input(DateHelperCategoryPartitionFaultTest.java:18)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.api.AssertTimeoutPreemptively.lambda$submitTask$3(AssertTimeoutPreemptively.java:95)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+java.text.ParseException: Unparseable date: "15-01-2020"
+	at java.base/java.text.DateFormat.parse(DateFormat.java:395)
+	at com.fastaccess.tfl.helper.DateHelper.parseDate(DateHelper.java:230)
+	at DateHelperCategoryPartitionFaultTest.convert(DateHelperCategoryPartitionFaultTest.java:12)
+	at DateHelperCategoryPartitionFaultTest.lambda$e3_invalid_format$1(DateHelperCategoryPartitionFaultTest.java:24)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.e3_invalid_format(DateHelperCategoryPartitionFaultTest.java:24)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.api.AssertTimeoutPreemptively.lambda$submitTask$3(AssertTimeoutPreemptively.java:95)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.016 s <<< FAILURE! -- in DateHelperCategoryPartitionFaultTest
+[ERROR] DateHelperCategoryPartitionFaultTest.f4_invalid_month -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.f4_invalid_month(DateHelperCategoryPartitionFaultTest.java:36)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperCategoryPartitionFaultTest.e2_empty_input -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.e2_empty_input(DateHelperCategoryPartitionFaultTest.java:18)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperCategoryPartitionFaultTest.e3_invalid_format -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.e3_invalid_format(DateHelperCategoryPartitionFaultTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperCategoryPartitionFaultTest.f3_invalid_day -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperCategoryPartitionFaultTest.f3_invalid_day(DateHelperCategoryPartitionFaultTest.java:30)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] Running DateHelperConversionPairwiseFaultTest
+[ERROR] Tests run: 9, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 0.032 s <<< FAILURE! -- in DateHelperConversionPairwiseFaultTest
+[ERROR] DateHelperConversionPairwiseFaultTest.q7 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q7(DateHelperConversionPairwiseFaultTest.java:17)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q8 -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q8(DateHelperConversionPairwiseFaultTest.java:23)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q9 -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q9(DateHelperConversionPairwiseFaultTest.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q10 -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q10(DateHelperConversionPairwiseFaultTest.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q11 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q11(DateHelperConversionPairwiseFaultTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q14 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q14(DateHelperConversionPairwiseFaultTest.java:48)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q16 -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q16(DateHelperConversionPairwiseFaultTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q17 -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q17(DateHelperConversionPairwiseFaultTest.java:60)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] DateHelperConversionPairwiseFaultTest.q18 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at DateHelperConversionPairwiseFaultTest.q18(DateHelperConversionPairwiseFaultTest.java:66)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] Running QuadraticCategoryPartitionFaultTest
+[ERROR] Tests run: 2, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.022 s <<< FAILURE! -- in QuadraticCategoryPartitionFaultTest
+[ERROR] QuadraticCategoryPartitionFaultTest.f8_c_very_small -- Time elapsed: 0.019 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = -0.002
+x2 = -0.001> but was: <x1 = -0.002000000000000006
+x2 = -9.99999999999997E-4>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticCategoryPartitionFaultTest.f8_c_very_small(QuadraticCategoryPartitionFaultTest.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] QuadraticCategoryPartitionFaultTest.f12_c_zero -- Time elapsed: 0.003 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:33)
+	at QuadraticOutput.solve(QuadraticOutput.java:20)
+	at QuadraticCategoryPartitionFaultTest.f12_c_zero(QuadraticCategoryPartitionFaultTest.java:16)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] Running QuadraticMetamorphicFaultTest
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0 s <<< FAILURE! -- in QuadraticMetamorphicFaultTest
+[ERROR] QuadraticMetamorphicFaultTest.mr2_d -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = -1 + 2i
+x2 = -1 - 2i> but was: <x1 = -1 + -2i
+x2 = -1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticMetamorphicFaultTest.mr2_d(QuadraticMetamorphicFaultTest.java:9)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] QuadraticMetamorphicFaultTest.mr2_e -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = 2i
+x2 = -2i> but was: <x1 = -2i
+x2 = --2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticMetamorphicFaultTest.mr2_e(QuadraticMetamorphicFaultTest.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] Running QuadraticPairwiseFaultTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.013 s <<< FAILURE! -- in QuadraticPairwiseFaultTest
+[ERROR] QuadraticPairwiseFaultTest.p2 -- Time elapsed: 0 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:33)
+	at QuadraticOutput.solve(QuadraticOutput.java:20)
+	at QuadraticPairwiseFaultTest.p2(QuadraticPairwiseFaultTest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] QuadraticPairwiseFaultTest.p3 -- Time elapsed: 0.012 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <x1 = 1 + 2i
+x2 = 1 - 2i> but was: <x1 = 1 + -2i
+x2 = 1 - -2i>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at QuadraticPairwiseFaultTest.p3(QuadraticPairwiseFaultTest.java:18)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] QuadraticPairwiseFaultTest.p4 -- Time elapsed: 0 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:33)
+	at QuadraticOutput.solve(QuadraticOutput.java:20)
+	at QuadraticPairwiseFaultTest.p4(QuadraticPairwiseFaultTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[ERROR] QuadraticPairwiseFaultTest.p10 -- Time elapsed: 0 s <<< ERROR!
+NotEnoughPrecisionException
+	at Quadratic.solveQuadratic(Quadratic.java:33)
+	at QuadraticOutput.solve(QuadraticOutput.java:20)
+	at QuadraticPairwiseFaultTest.p10(QuadraticPairwiseFaultTest.java:30)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DateHelperBetweenDatesCategoryPartitionFaultTest.e2_oldDoesNotMatch:20 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperBetweenDatesCategoryPartitionFaultTest.e4_newDoesNotMatch:27 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperBetweenDatesCategoryPartitionFaultTest.s1_daylightSaving:14 expected: <-1> but was: <0>
+[ERROR]   DateHelperCategoryPartitionFaultTest.e2_empty_input:18 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperCategoryPartitionFaultTest.e3_invalid_format:24 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperCategoryPartitionFaultTest.f3_invalid_day:30 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperCategoryPartitionFaultTest.f4_invalid_month:36 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q10:35 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q11:41 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q14:48 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q16:54 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q17:60 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q18:66 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q7:17 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q8:23 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   DateHelperConversionPairwiseFaultTest.q9:29 Expected java.lang.Exception to be thrown, but nothing was thrown.
+[ERROR]   QuadraticCategoryPartitionFaultTest.f8_c_very_small:10 expected: <x1 = -0.002
+x2 = -0.001> but was: <x1 = -0.002000000000000006
+x2 = -9.99999999999997E-4>
+[ERROR]   QuadraticMetamorphicFaultTest.mr2_d:9 expected: <x1 = -1 + 2i
+x2 = -1 - 2i> but was: <x1 = -1 + -2i
+x2 = -1 - -2i>
+[ERROR]   QuadraticMetamorphicFaultTest.mr2_e:14 expected: <x1 = 2i
+x2 = -2i> but was: <x1 = -2i
+x2 = --2i>
+[ERROR]   QuadraticPairwiseFaultTest.p3:18 expected: <x1 = 1 + 2i
+x2 = 1 - 2i> but was: <x1 = 1 + -2i
+x2 = 1 - -2i>
+[ERROR] Errors: 
+[ERROR]   QuadraticCategoryPartitionFaultTest.f12_c_zero:16 » NotEnoughPrecision
+[ERROR]   QuadraticPairwiseFaultTest.p10:30 » NotEnoughPrecision
+[ERROR]   QuadraticPairwiseFaultTest.p2:12 » NotEnoughPrecision
+[ERROR]   QuadraticPairwiseFaultTest.p4:24 » NotEnoughPrecision
+[INFO] 
+[ERROR] Tests run: 24, Failures: 20, Errors: 4, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+Please refer to C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\surefire-reports for the individual test results.
+Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jacoco:0.8.11:report (report) @ p2-test-generation ---
+[INFO] Loading execution data file C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\jacoco.exec
+[INFO] Analyzed bundle 'p2-test-generation' with 6 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.861 s
+[INFO] Finished at: 2026-12-06T21:02:13-05:00
+[INFO] ------------------------------------------------------------------------
