@@ -53,13 +53,13 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-9:39:39 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-9:39:39 p.m. PIT >> INFO : Created 2 mutation test units in pre scan
-9:39:39 p.m. PIT >> INFO : Sending 5 test classes to minion
-9:39:39 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-9:39:39 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
-9:39:39 p.m. PIT >> INFO : Created 2 mutation test units
-/-9:39:41 p.m. PIT >> INFO : Completed in 1 seconds
+5:26:02 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+5:26:02 p.m. PIT >> INFO : Created 2 mutation test units in pre scan
+5:26:02 p.m. PIT >> INFO : Sending 5 test classes to minion
+5:26:02 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-5:26:03 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
+5:26:03 p.m. PIT >> INFO : Created 2 mutation test units
+/-5:26:04 p.m. PIT >> INFO : Completed in 1 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -115,6 +115,6 @@ Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.253 s
-[INFO] Finished at: 2026-12-06T21:39:41-05:00
+[INFO] Total time:  3.491 s
+[INFO] Finished at: 2026-12-07T17:26:04-05:00
 [INFO] ------------------------------------------------------------------------

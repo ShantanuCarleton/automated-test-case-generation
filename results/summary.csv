@@ -1,0 +1,11 @@
+program,technique,test_classes,tests,skipped,failures,errors,branches_covered,branches_total,branch_coverage_pct,lines_covered,lines_total,line_coverage_pct,mutants,killed,timed_out,non_viable,memory_error,run_error,survived,no_coverage,mutation_score_pct,test_strength_pct,time_runs,time_mean_s,time_sd_s,time_min_s,time_max_s,note
+quadratic,cp,QuadraticCategoryPartitionTest,27,4,0,0,22,34,64.7,36,73,49.3,60,36,3,0,0,0,4,17,65.0,90.7,5,0.064,0.0099,0.048,0.075,
+quadratic,pairwise,QuadraticPairwiseTest,7,0,0,0,19,34,55.9,33,73,45.2,60,35,1,0,0,0,6,18,60.0,85.7,5,0.049,0.0087,0.039,0.063,
+quadratic,metamorphic,QuadraticMetamorphicTest,14,0,0,0,20,34,58.8,35,73,47.9,60,31,4,0,0,0,8,17,58.3,81.4,5,0.055,0.0082,0.045,0.063,
+quadratic,combined,QuadraticCategoryPartitionTest QuadraticPairwiseTest QuadraticMetamorphicTest,48,4,0,0,22,34,64.7,36,73,49.3,60,36,5,0,0,0,2,17,68.3,95.3,5,0.083,0.0125,0.063,0.095,
+quadratic,improved,QuadraticCategoryPartitionTest QuadraticPairwiseTest QuadraticMetamorphicTest QuadraticImprovementTest QuadraticConsoleTest,63,4,0,0,34,34,100.0,72,73,98.6,60,55,3,0,0,0,2,0,96.7,96.7,5,0.108,0.0156,0.091,0.127,
+datehelper,cp,DateHelperCategoryPartitionTest DateHelperBetweenDatesCategoryPartitionTest,19,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.054,0.0087,0.047,0.064,
+datehelper,pairwise,DateHelperConversionPairwiseTest DateHelperGapPairwiseTest,20,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.057,0.0036,0.053,0.061,
+datehelper,metamorphic,DateHelperMetamorphicTest,15,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.060,0.0084,0.048,0.071,
+datehelper,combined,DateHelperCategoryPartitionTest DateHelperBetweenDatesCategoryPartitionTest DateHelperConversionPairwiseTest DateHelperGapPairwiseTest DateHelperMetamorphicTest,54,0,0,0,0,12,0.0,43,124,34.7,38,9,0,0,0,0,0,29,23.7,100.0,5,0.106,0.0101,0.095,0.119,
+datehelper,improved,DateHelperCategoryPartitionTest DateHelperBetweenDatesCategoryPartitionTest DateHelperConversionPairwiseTest DateHelperGapPairwiseTest DateHelperMetamorphicTest DateHelperImprovementTest,56,0,0,0,2,12,16.7,51,124,41.1,38,10,0,0,0,0,1,27,26.3,90.9,5,0.125,0.0084,0.115,0.138,

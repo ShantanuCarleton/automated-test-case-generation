@@ -27,7 +27,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running QuadraticMetamorphicTest
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in QuadraticMetamorphicTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in QuadraticMetamorphicTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -40,6 +40,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.144 s
-[INFO] Finished at: 2026-12-06T21:37:17-05:00
+[INFO] Total time:  2.130 s
+[INFO] Finished at: 2026-12-07T17:23:01-05:00
 [INFO] ------------------------------------------------------------------------

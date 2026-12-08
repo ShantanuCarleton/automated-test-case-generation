@@ -1,0 +1,53 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< sysc5105:p2-test-generation >---------------------
+[INFO] Building p2-test-generation 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ p2-test-generation ---
+[INFO] argLine set to "-javaagent:C:\\Users\\shant\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\shant\\Projects\\Learning\\software-testing 5105\\p2-repo\\target\\jacoco.exec" -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ p2-test-generation ---
+[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.12.1:compile (default-compile) @ p2-test-generation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ p2-test-generation ---
+[INFO] skip non existing resourceDirectory C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.12.1:testCompile (default-testCompile) @ p2-test-generation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ p2-test-generation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running QuadraticCategoryPartitionTest
+[WARNING] Tests run: 27, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.110 s -- in QuadraticCategoryPartitionTest
+[INFO] Running QuadraticConsoleTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in QuadraticConsoleTest
+[INFO] Running QuadraticImprovementTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in QuadraticImprovementTest
+[INFO] Running QuadraticMetamorphicTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in QuadraticMetamorphicTest
+[INFO] Running QuadraticPairwiseTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in QuadraticPairwiseTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 63, Failures: 0, Errors: 0, Skipped: 4
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.11:report (report) @ p2-test-generation ---
+[INFO] Loading execution data file C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\jacoco.exec
+[INFO] Analyzed bundle 'p2-test-generation' with 6 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.177 s
+[INFO] Finished at: 2026-12-07T17:24:20-05:00
+[INFO] ------------------------------------------------------------------------

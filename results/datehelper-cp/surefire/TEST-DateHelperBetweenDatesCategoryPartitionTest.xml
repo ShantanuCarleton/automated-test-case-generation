@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="DateHelperBetweenDatesCategoryPartitionTest" time="0.063" tests="10" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="DateHelperBetweenDatesCategoryPartitionTest" time="0.079" tests="10" errors="0" skipped="0" failures="0">
   <properties>
     <property name="sun.desktop" value="windows"/>
     <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
@@ -17,7 +17,7 @@
     <property name="user.country" value="CA"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Microsoft\jdk-11.0.32.101-hotspot\bin"/>
-    <property name="sun.java.command" value="C:\Users\shant\AppData\Local\Temp\surefire14243764535870413048\surefirebooter-20261206213832557_3.jar C:\Users\shant\AppData\Local\Temp\surefire14243764535870413048 2026-12-06T21-38-32_351-jvmRun1 surefire-20261206213832557_1tmp surefire_0-20261206213832557_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\shant\AppData\Local\Temp\surefire17813560765902861448\surefirebooter-20261207172453122_3.jar C:\Users\shant\AppData\Local\Temp\surefire17813560765902861448 2026-12-07T17-24-52_916-jvmRun1 surefire-20261207172453122_1tmp surefire_0-20261207172453122_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="test" value="DateHelperCategoryPartitionTest,DateHelperBetweenDatesCategoryPartitionTest"/>
     <property name="surefire.test.class.path" value="C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\test-classes;C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes;C:\Users\shant\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\shant\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\shant\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\shant\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\shant\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\shant\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\shant\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\shant\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
@@ -34,7 +34,7 @@
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
-    <property name="surefire.real.class.path" value="C:\Users\shant\AppData\Local\Temp\surefire14243764535870413048\surefirebooter-20261206213832557_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\shant\AppData\Local\Temp\surefire17813560765902861448\surefirebooter-20261207172453122_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="11.0.32.1+1-LTS"/>
@@ -62,9 +62,9 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="55.0"/>
   </properties>
-  <testcase name="h2_sameDate" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.032"/>
+  <testcase name="h2_sameDate" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.025"/>
   <testcase name="h1_base" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.0"/>
-  <testcase name="h5_sameDay" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.0"/>
+  <testcase name="h5_sameDay" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.005"/>
   <testcase name="h6_daysWithTime" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.0"/>
   <testcase name="h4_positiveDays" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.0"/>
   <testcase name="h3_negativeDays" classname="DateHelperBetweenDatesCategoryPartitionTest" time="0.0"/>

@@ -53,16 +53,16 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-9:36:24 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-9:36:24 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
-9:36:25 p.m. PIT >> INFO : Sending 1 test classes to minion
-9:36:25 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|/-\9:36:25 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
-9:36:25 p.m. PIT >> INFO : Created 1 mutation test units
-9:36:29 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-9:36:33 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-9:36:37 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-/9:36:37 p.m. PIT >> INFO : Completed in 12 seconds
+5:22:03 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+5:22:03 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
+5:22:03 p.m. PIT >> INFO : Sending 1 test classes to minion
+5:22:03 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\5:22:04 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
+5:22:04 p.m. PIT >> INFO : Created 1 mutation test units
+5:22:08 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+5:22:12 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+5:22:16 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+/5:22:16 p.m. PIT >> INFO : Completed in 12 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -109,7 +109,7 @@
 > scan classpath : < 1 second
 > coverage and dependency analysis : < 1 second
 > build mutation tests : < 1 second
-> run mutation analysis : 11 seconds
+> run mutation analysis : 12 seconds
 --------------------------------------------------------------------------------
 > Total  : 12 seconds
 --------------------------------------------------------------------------------
@@ -124,6 +124,6 @@ Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  15.730 s
-[INFO] Finished at: 2026-12-06T21:36:37-05:00
+[INFO] Total time:  14.048 s
+[INFO] Finished at: 2026-12-07T17:22:16-05:00
 [INFO] ------------------------------------------------------------------------

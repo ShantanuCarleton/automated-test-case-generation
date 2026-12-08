@@ -53,14 +53,14 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from C:\Users\shant\Projects\Learning\software-testing 5105\p2-repo\target\classes
 [INFO] Replacing properties in argLine -Duser.timezone=America/Toronto -Duser.language=en -Duser.country=CA
-9:36:56 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-9:36:56 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
-9:36:56 p.m. PIT >> INFO : Sending 1 test classes to minion
-9:36:56 p.m. PIT >> INFO : Sent tests to minion
-/-\|/-\9:36:56 p.m. PIT >> INFO : Calculated coverage in 0 seconds.
-9:36:56 p.m. PIT >> INFO : Created 1 mutation test units
-9:37:01 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
-/9:37:01 p.m. PIT >> INFO : Completed in 5 seconds
+5:22:35 p.m. PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+5:22:35 p.m. PIT >> INFO : Created 1 mutation test units in pre scan
+5:22:39 p.m. PIT >> INFO : Sending 1 test classes to minion
+5:22:39 p.m. PIT >> INFO : Sent tests to minion
+/-\|/-\5:22:40 p.m. PIT >> INFO : Calculated coverage in 4 seconds.
+5:22:40 p.m. PIT >> INFO : Created 1 mutation test units
+5:22:45 p.m. PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+/5:22:45 p.m. PIT >> INFO : Completed in 9 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -105,11 +105,11 @@
 ================================================================================
 > pre-scan for mutations : < 1 second
 > scan classpath : < 1 second
-> coverage and dependency analysis : < 1 second
+> coverage and dependency analysis : 4 seconds
 > build mutation tests : < 1 second
 > run mutation analysis : 4 seconds
 --------------------------------------------------------------------------------
-> Total  : 5 seconds
+> Total  : 9 seconds
 --------------------------------------------------------------------------------
 ================================================================================
 - Statistics
@@ -122,6 +122,6 @@ Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  6.508 s
-[INFO] Finished at: 2026-12-06T21:37:01-05:00
+[INFO] Total time:  10.578 s
+[INFO] Finished at: 2026-12-07T17:22:45-05:00
 [INFO] ------------------------------------------------------------------------
