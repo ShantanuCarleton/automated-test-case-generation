@@ -5,11 +5,14 @@
  *     java scripts/Measure.java base                  every program and technique
  *     java scripts/Measure.java base --runs 10        more timing runs (default 5, the rubric's minimum)
  *     java scripts/Measure.java base --only "quadratic-cp,datehelper-combined"
+ *     java scripts/Measure.java base --only "quadratic-improved,datehelper-improved"
  *     java scripts/Measure.java faults                the *FaultTest classes (they fail on purpose)
  * Use the same shell setup as for ./mvnw (JAVA_HOME pointing to the JDK). A full "base" run takes about 15-20 minutes.
  *
  * "base" does three steps for each program (quadratic, datehelper) and technique
- * (cp, pairwise, metamorphic, and combined = the three together), using the test classes listed in TEST_CLASSES:
+ * (cp, pairwise, metamorphic, combined = the three together, and improved = combined plus the
+ * improvement classes), using the test classes listed in TEST_CLASSES. The improvement classes are
+ * never part of combined, so combined stays the "before" result and improved is the "after" result:
  *   1. Tests + coverage: mvnw test -Dtest=<classes>, with the JaCoCo agent
  *      -> results/<program>-<technique>/ jacoco/ (HTML), jacoco.csv, jacoco.xml, surefire/, test-output.txt
  *   2. Mutation: mvnw org.pitest:pitest-maven:mutationCoverage -DtargetClasses=<program> -DtargetTests=<classes>
@@ -57,6 +60,10 @@ public class Measure {
         {"datehelper", "pairwise", "DateHelperConversionPairwiseTest"},
         {"datehelper", "pairwise", "DateHelperGapPairwiseTest"},
         {"datehelper", "metamorphic", "DateHelperMetamorphicTest"},
+        // improvement round: measured only in <program>-improved (combined + these), never in combined
+        {"quadratic", "improvement", "QuadraticImprovementTest"},
+        {"quadratic", "improvement", "QuadraticConsoleTest"},
+        {"datehelper", "improvement", "DateHelperImprovementTest"},
     };
     static final String[] TECHNIQUES = {"cp", "pairwise", "metamorphic"};
 
@@ -118,6 +125,7 @@ public class Measure {
                     valid.add(p + "-" + t);
                 }
                 valid.add(p + "-combined");
+                valid.add(p + "-improved");
             }
             if (!valid.containsAll(only)) {
                 System.err.println("Unknown name in --only " + only + ". Valid names: " + valid);
@@ -159,6 +167,11 @@ public class Measure {
             }
             if (only == null || only.contains(program + "-combined")) {
                 rows.put(program + "-combined", measure(program, "combined", all, runs));
+            }
+            if (only == null || only.contains(program + "-improved")) {
+                List<String> improved = new ArrayList<>(all);
+                improved.addAll(classesFor(program, "improvement"));
+                rows.put(program + "-improved", measure(program, "improved", improved, runs));
             }
         }
         List<String> out = new ArrayList<>();
@@ -491,7 +504,7 @@ public class Measure {
 
     static void usage() {
         System.out.println("Usage (from the repository root):");
-        System.out.println("  java scripts/Measure.java base [--runs N] [--only \"quadratic-cp,datehelper-combined,...\"]");
+        System.out.println("  java scripts/Measure.java base [--runs N] [--only \"quadratic-cp,datehelper-improved,...\"]");
         System.out.println("  java scripts/Measure.java faults");
     }
 }
