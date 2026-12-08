@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
+// AI use: written with Claude; see the AI use statement in the report.
 // Test helper, not a test. Quadratic.main is an interactive console program: it reads what the
 // user types from System.in and prints to System.out. This runs main with the given lines as the
 // typed input and returns everything it printed, so tests can check the conversation.
