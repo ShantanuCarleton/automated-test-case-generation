@@ -114,8 +114,8 @@ but for P3 it prints
 
 This is a third fault. The base-choice suite could not find it: both of its
 complex frames, F16 and F18, use a = 1, and the problem only shows up when a is
-negative. It is also the likely reason two mutants survived the base-choice
-mutation run, both of them changing 2*a, which has no effect while a is 1.
+negative. It is also the likely reason that two of the four mutants surviving the
+base-choice mutation run change 2*a, which has no effect while a is 1.
 
 
 
