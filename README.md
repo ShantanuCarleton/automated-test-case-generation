@@ -21,10 +21,11 @@ Three black-box test generation techniques applied to two programs, then measure
 
 | Item | Where |
 |---|---|
-| Report | to be added |
-| Video | to be added |
-| Raw measurements | [`results/`](results/) with its own README |
-| Numbers summary | [`results/summary.csv`](results/summary.csv) |
+| Report | [report/report.pdf](report/report.pdf) ([source](report/main.tex)) |
+| Video | [Google Drive](https://drive.google.com/file/d/1CwhyoUSNihaYecpNrUPNpCBnD_0WG7kL/view?usp=sharing) |
+| Evidence and screenshots | [docs/proofs.pdf](docs/proofs.pdf) |
+| Raw measurements | [results/](results/) |
+| Numbers summary | [results/summary.csv](results/summary.csv) |
 
 ## Results
 

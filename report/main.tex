@@ -1,0 +1,281 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Comparing Category-Partition, Combinatorial and Metamorphic\\
+Test Generation on Two Java Programs}
+
+\author{\IEEEauthorblockN{Shantanu Gumaste}
+\IEEEauthorblockA{\textit{Department of Systems and Computer Engineering} \\
+\textit{Carleton University}\\
+Ottawa, Canada \\
+101406103}}
+
+\maketitle
+
+\begin{abstract}
+The project uses three black box software testing techniques for two programs. 
+The techniques used are Category-Partitioning, Combinatorial testing, and Metamorphic testing. The programs in which the techniques are applied are the Quadratic Equation Solver and Date Conversion Helper.
+After the first tests and the iteration round, the branch coverage of Quadratic went from 64.7\% to 100\% and the mutation score went from 68.3\% to 96.7\%. For DateHelper, branch coverage moved from 0\% to 16.7\% and the mutation score from 23.7\% to 26.3\%, so the numbers stayed close to their floor.
+The main finding is that each technique has a blind spot and the blind spots do not overlap, so the three are complementary rather than competing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+software testing, input space partitioning, combinatorial testing, metamorphic
+testing, mutation testing, branch coverage
+\end{IEEEkeywords}
+
+\section{Introduction}
+The project compares three software testing techniques on two programs. The three testing techniques are Category-partitioning, Combinatorial testing, and Metamorphic testing. For each technique, the branch coverage, mutation score, and execution times are measured. Then, all three methods are compared against each other.
+
+Comparing the three techniques is not obvious, as all three have different ways to test the code. Category-partitioning and Combinatorial both select inputs and share one oracle, whereas Metamorphic is an oracle technique and it does not need an expected output.
+
+The paper does not introduce any new technique. It contributes a measured comparison of the three on two programs of completely different shape, and it identifies a blind spot for each one.
+
+The source code, the three input models, the raw JaCoCo and PIT output and
+README files are in the project repository\footnote{\url{https://github.com/ShantanuCarleton/automated-test-case-generation}}.
+The annotated screenshots supporting each claim in this paper are collected in
+\texttt{docs/proofs.pdf} in that repository, and the accompanying video is in Google Drive\footnote{\href{https://drive.google.com/file/d/1CwhyoUSNihaYecpNrUPNpCBnD_0WG7kL/view?usp=sharing}{drive.google.com}}.
+
+\section{Case Studies}
+The Quadratic equation solver program solves the equation $ax^2 + bx + c = 0$. The program handles real and complex roots and the case where coefficients are zero. The program consists of 34 branches and 60 mutants in the code which are in scope.
+
+The Date format conversion program is the DateHelper class of an Android application. It has methods for conversion between date formats such as YYYY-MM-DD and DD/MM/YYYY. The program consists of 12 branches and 38 mutants in the code which are in scope.
+
+For DateHelper there is no single \texttt{convert} method, so conversion is modelled as \texttt{parseDate} composed with \texttt{getDesiredFormat}. The three interval methods, which measure a gap between two dates, are not conversion and are outside the case study. They were kept as the conversion path has no conditionals and only two reachable mutants, which is too small for three techniques to be told apart, and the conversion path on its own gives only one metamorphic relation where three are required.
+
+Neither program was written for this project and neither was modified. \texttt{src/main/java/android/} holds stubs, so the DateHelper code compiles outside Android, so the stubs are not under test.
+
+\section{Methodology}
+
+\subsection{Category-Partition}
+First the parameters and environment are identified, then the characteristics of the inputs, and then the blocks \cite{ostrand}. The blocks must be disjoint and must cover the domain.
+Constraints are \texttt{[error]}, \texttt{[single]}, property constraints and if constraints.
+The criterion selected is Base Choice Coverage (BCC) \cite{lectures}, \cite{ammann}. One base test is taken where every characteristic is at its base value, then one test per non-base block with everything else held at its base value.
+
+The base for Quadratic is $a = 1$, $b = 5$, $c = 6$, giving a discriminant of 1 and roots $-3$ and $-2$.
+
+The values were chosen root first: the roots were picked and the coefficients calculated from them, using $b = -a(r_1 + r_2)$ and $c = a r_1 r_2$. For complex roots $p \pm qi$, $b = -2ap$ and $c = a(p^2 + q^2)$. This makes 16 of 18 frames exact, so every test is a single \texttt{assertEquals}.
+
+NaN is an \texttt{[error]} block because it throws no matter what the other parameters are, infinity is \texttt{[single]} because its outcome varies, and $a = 0$ is an error because it is not a quadratic at all.
+
+The blocks for Quadratic are from B1 to B43, for DateHelper are D1 to D17 and for the DateHelper gap methods are G1 to G19. The full block tables are in \texttt{design/category-partition.md}.
+
+\subsection{Combinatorial Testing}
+The criterion selected is Pair-Wise Coverage \cite{lectures}. Pair-wise is selected instead of all-combinations because most faults are triggered by one or two parameters interacting \cite{kuhn}, \cite{cohen}.
+The sets are built by first listing the feasible combinations, then repeatedly adding whichever covers the most pairs that are not yet covered. For Quadratic this gives 11 test frames against a floor of 9. Counts in this subsection are designed frames. Table~\ref{tab:results} reports the measured suites, which are smaller because every frame that exposes a fault is held in a separate class so that a normal run stays green.
+
+For Quadratic, $c = 0$ paired with a negative discriminant is infeasible, because the discriminant is then $b^2$, which cannot be negative.
+For DateHelper a month out of range cannot be written with a month name because there is no thirteenth month. For gap scope, a date-only format expresses only whole-day gaps.
+
+The cost inverts for the two programs. Pairwise needs 11 frames for Quadratic against 29 for category-partition, but for DateHelper it needs 29 against 26. Quadratic characteristics constrain each other so most combinations are infeasible. DateHelper's are nearly independent so the criterion has to enumerate them.
+
+\subsection{Metamorphic Testing}
+A metamorphic relation states how the output must change when the input changes in a known way, so the test needs no expected value \cite{chen}, \cite{segura}. Table~\ref{tab:mr} gives the six relations with a seed and its follow-up.
+
+\begin{table}[t]
+\caption{Metamorphic relations, with one seed and follow-up each}
+\label{tab:mr}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Change & Seed and follow-up & Asserts \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Quadratic}} \\
+MR1 & $k=2$ & $(1,5,6) \to (2,10,12)$ & outputs equal \\
+MR2 & $k=-1$ & $(1,5,6) \to (-1,-5,-6)$ & outputs equal \\
+MR3 & $b \to -b$ & $(1,-5,6) \to (1,5,6)$ & roots negated \\
+\multicolumn{4}{@{}l}{\emph{DateHelper}} \\
+MR1 & swap dates & $(d_1,d_2) \to (d_2,d_1)$ & answer negates \\
+MR2 & change unit & days $\to$ hours & $h = 24d$ \\
+MR3 & round trip & \texttt{15/01/2020} & original returns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For MR1 and MR2 the two outputs must be identical to \emph{each other}, so no expected value is written anywhere. Multiplying both sides of the equation by a non-zero constant cannot move its solutions. MR3 is different: $a(-x)^2 + b(-x) + c = ax^2 - bx + c$, so each root $r$ becomes $-r$, and the test asserts the seed's output with every number negated.
+
+MR1 and MR2 are separate relations because the output formatting depends on the sign of $a$. Doubling never changes that sign and negating always does, so they exercise different paths. The constant 2 was chosen because doubling a double is exact in binary floating point, only the exponent changes, so the test can assert exact equality rather than needing a tolerance.
+
+The DateHelper relations each carry a condition. MR1 needs a non-zero gap, because zero is its own negation. MR2 needs a gap that is a whole number of the larger unit. MR3 needs both formats to carry the same fields, so a date-only format cannot round-trip through one that holds a time.
+
+\subsection{Boundary and Edge Cases}
+Boundary and edge values are not a separate technique here. They enter through the category-partition model, which gives every numeric parameter blocks for very small, very large, negative and zero values, and through the error and single frames covering $a = 0$, positive and negative infinity, and NaN. The frames that carry them are listed in \texttt{design/category-partition.md} and traced in \texttt{design/traceability.md}.
+
+
+
+\subsection{Tools and Measurement Protocol}
+The measurements use JDK 11, JUnit Jupiter 5.10.2, Maven Surefire 3.2.5, JaCoCo 0.8.11 \cite{jacoco} and PIT 1.15.8 \cite{pit}. The time zone is pinned to America/Toronto and the locale to en\_CA, and both are asserted by a test so that an environment change is reported rather than silently altering a result.
+
+Coverage is read from JaCoCo, counting only the rows for the program under test so that test code and the Android stubs are not in the denominator. Mutation score is detected mutants over all mutants, and test strength is detected over mutants reached \cite{demillo}. The two are equal only when nothing is left unreached. Time is the per-class figure Surefire records, summed over the classes in a suite and repeated five times, with the JaCoCo agent detached so that instrumentation is not timed along with the tests.
+
+Every number can be regenerated from \texttt{scripts/Measure.java}, and every test method is named after its design item, so the trace from test to frame, combination or relation is in \texttt{design/traceability.md}.
+
+JaCoCo appends to its execution file by default, which produced a false coverage figure on the first run. The script now deletes that file before each measurement.
+
+\section{Results}
+Table~\ref{tab:results} gives every measured figure and Fig.~\ref{fig:compare} plots the comparison. Quadratic's three techniques come within 9 percentage points on branch coverage, 55.9\% to 64.7\%, but differ by 6.7 percentage points on mutation score. Combined gives 68.3\%, which is 3.3 points above the best single technique.
+
+DateHelper's three techniques are identical, 0\% branch coverage, 23.7\% mutation score, 100\% test strength, and the combined technique changes nothing.
+None of the five DateHelper methods in scope contains a conditional, and all 12 branches are in methods that no black-box suite in scope reaches. The 0\% is a property of the program, not a failed measurement.
+
+Every suite runs in under 0.13 s and the standard deviations overlap, so time does not provide a good comparison at this scale and the test count is the better cost measure.
+
+\begin{table*}[t]
+\caption{Results per technique. Time is the mean $\pm$ sample standard deviation over five runs.}
+\label{tab:results}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrl}
+\toprule
+Program & Technique & Tests & Branch (\%) & Mutation (\%) & Strength (\%) & Surviving & Not reached & Time (s) \\
+\midrule
+\multirow{5}{*}{Quadratic}
+& Category-partition & 27 & 64.7 & 65.0 & 90.7 & 4 & 17 & 0.064 $\pm$ 0.0099 \\
+& Pairwise & 7 & 55.9 & 60.0 & 85.7 & 6 & 18 & 0.049 $\pm$ 0.0087 \\
+& Metamorphic & 14 & 58.8 & 58.3 & 81.4 & 8 & 17 & 0.055 $\pm$ 0.0082 \\
+& All three combined (before)& 48 & 64.7 & 68.3 & 95.3 & 2 & 17 & 0.083 $\pm$ 0.0125 \\
+& After improvement & 63 & 100.0 & 96.7 & 96.7 & 2 & 0 & 0.108 $\pm$ 0.0156 \\
+\midrule
+\multirow{5}{*}{DateHelper}
+& Category-partition & 19 & 0.0 & 23.7 & 100.0 & 0 & 29 & 0.054 $\pm$ 0.0087 \\
+& Pairwise & 20 & 0.0 & 23.7 & 100.0 & 0 & 29 & 0.057 $\pm$ 0.0036 \\
+& Metamorphic & 15 & 0.0 & 23.7 & 100.0 & 0 & 29 & 0.060 $\pm$ 0.0084 \\
+& All three combined (before)& 54 & 0.0 & 23.7 & 100.0 & 0 & 29 & 0.106 $\pm$ 0.0101 \\
+& After improvement & 56 & 16.7 & 26.3 & 90.9 & 1 & 27 & 0.125 $\pm$ 0.0084 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/comparison-chart.png}
+\caption{Branch coverage and mutation score by technique for both programs.}
+\label{fig:compare}
+\end{figure}
+
+\section{Improvement Iteration}
+The baseline suite already killed nearly all the mutants it reached: 2 of 60 survived the combined run and both are plausibly equivalent. So the space for improvement was in reach rather than detection. 17 Quadratic and 29 DateHelper mutants had no coverage.
+The tests added reach \texttt{main} and \texttt{validateInput} through a console driver, together with one test whose imaginary part is exactly 1, one varying the size of $a$, and four on \texttt{parseAnyDate}.
+The targets for the improvement iteration come from the coverage and mutation reports, and not the specification.
+The improvement iteration was run twice. The first pass reached 100\% branch coverage and 88.3\% mutation score with five survivors, all of them removed \texttt{println} calls, because the console tests checked what the conversation produced but not that it happened. The second pass asserted the prompts and reached 96.7\% for Quadratic. Mutation score rose by 28.4 points while test strength rose only 1.4, from 95.3\% to 96.7\%. That gap is the point: the score moved because the denominator stopped containing unreachable code, and strength barely moved because detection was never the problem.
+DateHelper's test strength fell from 100\% to 90.9\% because the suite now reaches a method with a surviving mutant, so the denominator grew.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/quadratic-branches.png}
+\caption{Uncovered branches in \texttt{solveQuadratic} before and after the
+improvement iteration.}
+\label{fig:branches}
+\end{figure}
+
+\section{Comparison and Qualitative Analysis}
+The two programs contribute different evidence. Quadratic supports the coverage and mutant analysis, because its three techniques produce different numbers. DateHelper's are identical across all three, so it contributes the fault analysis and the observation that these metrics stop discriminating on straight-line code.
+
+\subsection{Coverage Gaps and Surviving Mutants}
+Before the improvement iteration \texttt{solveQuadratic} misses exactly 2 of its 16 branches, one in each of the two \texttt{imaginary.equals} ternaries at lines 43 and 46. Both ternaries run on every complex-root test, and the side that appends the coefficient is covered. The side that appends nothing is taken only when the imaginary part is exactly 1, so the root prints as \texttt{i} rather than \texttt{1i}. No frame produces that, because the block describing it was removed from the model as implementation-derived.
+Survivor count for category-partitioning, combinatorial, metamorphic and combined are 4, 6, 8 and 2 respectively. All reached but not detected, none unreached.
+Line 79 and 84 in \texttt{sqrtByNewton} survive all tests. Line 79 changes a division to a multiplication in the starting guess for Newton's method, which converges to the same square root from any positive starting value, so only the iteration count changes. Line 84 changes the conditional boundary, differing only when the gap is exactly the error constant. Both are plausibly equivalent: no distinguishing input was found, and equivalence is undecidable in general.
+
+After the improvement iteration DateHelper still misses 10 of its 12 branches. Four are in \texttt{DateHelper} itself, in \texttt{prettifyDate} and the part of \texttt{parseAnyDate} the new tests do not reach. The other six are in the two anonymous dialog listeners, which the Android stubs make unreachable outside Android. The four that are reachable were left because \texttt{prettifyDate} branches on whether a date is today, so one side depends on the system clock and its expected value changes from one day to the next.
+
+DateHelper has no survivors in the baseline suites, so a killed mutant is explained instead. The return value of \texttt{getDaysBetweenTwoDate} replaced with zero is invisible to any test whose expected value is already zero, because zero is both a legitimate answer and the mutant's constant. It dies only because the suites also contain non-zero expectations.
+
+\subsection{Why the Techniques Differ}
+In the family where $a$ is $\pm 1$, $2a$ equals, $2a$ equals $2/a$ exactly when $a^2$ is 1. Every pairwise test uses $a$ of size 1, so four mutants survive there. Category-partition kills two because its real-root frames vary the size of $a$, and misses the remaining two in the complex branch where both its frames use $a = 1$. Metamorphic kills all four because every follow-up uses $a$ of size at least 2.
+
+A metamorphic test compares two runs of the same code, so a mutant changing both runs identically is not detected. Flipping the real-part check drops it from the seed and the follow-up alike, the outputs still match, and the test passes. The clearest case is the mutant that deletes the print statement entirely: both runs then produce nothing, the two outputs still match, and the relation holds on a program that has stopped answering at all. Category-partition kills these because it asserts the literal expected string.
+
+The pairwise tests cannot reach any single or error blocks, because they are never combined, so they have no pairs to cover. The daylight saving fault is behind a single block, which is why the gap pairwise suite found nothing.
+
+\subsection{Faults Found and the Best Technique per Program}
+Seven distinct faults were found, three in Quadratic and four in DateHelper, listed in Table~\ref{tab:faults}.
+\begin{table*}[t]
+\caption{The seven faults and the techniques that found them}
+\label{tab:faults}
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{7.0cm} p{2.9cm} p{4.3cm}@{}}
+\toprule
+& Fault & Found by & Technique \\
+\midrule
+Q-F1 & Precision lost when the discriminant is near $10^{-6}$ & frame F8 & Category-partition \\
+Q-F2 & $c = 0$ makes the discriminant exactly $b^2$ and the solver gives up & F12; P2, P4, P10 & Category-partition, pairwise \\
+Q-F3 & Complex output malformed when $a < 0$: \texttt{x1 = 1 + -2i} & P3; MR2-d, MR2-e & Pairwise, metamorphic \\
+DH-F1 & Lenient parsing: \texttt{32/01/2020} becomes \texttt{2020-02-01} & F3, F4; Q7--Q18 & Category-partition, pairwise \\
+DH-F2 & Silent failure: \texttt{0} from \texttt{parseDate} and \texttt{null} from the gap methods, one defect in five methods & E2, E3, gap E2, E4; A4 & Category-partition, improvement \\
+DH-F3 & Daylight saving: 23 hours counted as 0 days & gap case S1 & Category-partition \\
+DH-F4 & \texttt{parseAnyDate} keeps the last matching format, not the first & A2 & Improvement \\
+\bottomrule
+\end{tabular}
+\end{table*}
+ Category-partition found five of the seven faults. Pairwise found three, of which Q-F3 is the only one category-partition did not catch. Metamorphic found exactly one.
+Mutation score measures how sensitive the suite is and not whether the program is correct, and all seven faults came from tests whose expected value was taken from the specification. The improvement iteration changed where we looked, not what we asserted.
+
+DH-F4 is worth describing because the mechanism is not obvious. \texttt{parseAnyDate} loops over every format in the enum and overwrites its answer each time one parses, with no break, so the last format that matches wins. For \texttt{2020-01-15} that is \texttt{dd-MM-yyyy}, which reads 2020 as the day, 01 as the month and 15 as the year. Lenient rolling then carries 2020 days forward from the start of year 15, and the method returns \texttt{0020-07-12}. The string \texttt{15/01/2020} comes out correct only because the dashed formats cannot match a slash-separated string, so the last format to parse happens to be the right one. The behaviour of the method depends on the order in which the enum was written.
+
+Pairwise and metamorphic both reached Q-F3 while sharing no values and no oracle. Pairwise got there by combination, metamorphic by relation.
+
+For DateHelper the best technique is category-partition outright: it found every fault the baseline suites reached, and the other two add nothing on any metric. For Quadratic no single technique dominates, and that is the result. Category-partition finds two faults and kills the formatting mutants, metamorphic kills the arithmetic mutants and confirms Q-F3 with no oracle, and pairwise finds Q-F3 with 7 tests, under a third of category-partition's cost. Pairwise has the worst mutation score of the three and still found the fault the best-scoring technique could not, so mutation score alone would have ranked them the wrong way round.
+
+\section{Threats to Validity, Limitations and Future Work}
+Threats to Validity: The category-partitioning model was drafted before the source was read. Three characteristics were added to the model after reading the source and one was removed as it was derived from the code. Two were kept because they follow from the program's own documented behavior. The two kept are the effect of $4ac$ on $b^2$, which the program itself reports to the user when it says that $b^2$ is much bigger than $4ac$, and whether the real part of a complex root is zero, which follows from the real part being $-b/2a$ and so being zero exactly when $b$ is zero. The one removed described an imaginary part of exactly 1. Nothing in the specification differentiates i from 2i, so that block could only have come from reading the code. It was instead used as a target in the improvement iteration, which is white-box by design.
+The gap sign convention is an assumption since the methods document no direction for the old and new dates.
+
+Limitations: the programs run on a desktop JDK rather than on Android, so the two dialog listeners are unreachable and inflate the count of mutants with no coverage.
+Excluding the size of $a$ from the pairwise model is what left every test at size 1, that is a modelling choice rather than a limit of the technique.
+MR3's positional claim is a prediction about output ordering, not a theorem. 
+PIT counts timed-out mutants as killed.
+
+Future Work: Add size as a pairwise characteristic and re-measure the mutation score, the prediction being that the survivor count drops from six to two.
+Scale a seed down far enough to reach the precision fault through a relation with no oracle.
+
+\section{Conclusion}
+Three black-box techniques were applied to two programs and they were measured for branch coverage, mutation score and execution time. For Quadratic the combined suite reached 64.7\% branch coverage and 68.3\% mutation score, and a white-box improvement iteration took those to 100\% and 96.7\% respectively. On DateHelper all three techniques produced identical numbers, because the methods in scope contain no conditional statements.
+
+The result worth keeping is that each technique has a blind spot and the blind spots do not overlap. Category-partition misses what its frames do not vary, pairwise cannot reach blocks such as single and error, and metamorphic cannot see a change that affects both runs equally. Given the time again I would include the size of $a$ as a pairwise characteristic, which on its own accounts for six surviving mutants.
+
+\section*{Use of AI Tools}
+Generative AI was used during this project. The measurement script \texttt{scripts/Measure.java}, the console test driver \texttt{QuadraticConsole.java}, and initial test classes were drafted with AI assistance, and files written that way carry a comment at the top saying so. AI was also used to explain errors and script issues, and to format this document.
+
+The input models, the choice of characteristics and blocks, the test case values, the metamorphic relations and the interpretation of the results are my own work. All test, coverage and mutation runs were executed by me.
+
+The repository holds the test suites, the three input models in \texttt{design/}, the raw JaCoCo and PIT output in \texttt{results/}, and \texttt{design/traceability.md} mapping every test to its frame, combination or relation. \texttt{docs/proofs.pdf} collects the annotated screenshots behind each claim in this paper.
+
+\begin{thebibliography}{00}
+
+\bibitem{ostrand} T. J. Ostrand and M. J. Balcer, ``The category-partition method for specifying and generating functional tests,'' \emph{Communications of the ACM}, vol. 31, no. 6, pp. 676--686, Jun. 1988.
+
+\bibitem{ammann} P. Ammann and J. Offutt, \emph{Introduction to Software Testing}, 2nd ed. Cambridge, U.K.: Cambridge University Press, 2017.
+
+\bibitem{cohen} D. M. Cohen, S. R. Dalal, M. L. Fredman, and G. C. Patton, ``The AETG system: an approach to testing based on combinatorial design,'' \emph{IEEE Transactions on Software Engineering}, vol. 23, no. 7, pp. 437--444, Jul. 1997.
+
+\bibitem{kuhn} D. R. Kuhn, D. R. Wallace, and A. M. Gallo, ``Software fault interactions and implications for software testing,'' \emph{IEEE Transactions on Software Engineering}, vol. 30, no. 6, pp. 418--421, Jun. 2004.
+
+\bibitem{chen} T. Y. Chen, S. C. Cheung, and S. M. Yiu, ``Metamorphic testing: a new approach for generating next test cases,'' Dept. Comput. Sci., Hong Kong Univ. of Science and Technology, Tech. Rep. HKUST-CS98-01, 1998.
+
+\bibitem{segura} S. Segura, G. Fraser, A. B. Sanchez, and A. Ruiz-Cort\'{e}s, ``A survey on metamorphic testing,'' \emph{IEEE Transactions on Software Engineering}, vol. 42, no. 9, pp. 805--824, Sep. 2016.
+
+\bibitem{demillo} R. A. DeMillo, R. J. Lipton, and F. G. Sayward, ``Hints on test data selection: help for the practicing programmer,'' \emph{Computer}, vol. 11, no. 4, pp. 34--41, Apr. 1978.
+
+\bibitem{pit} H. Coles, T. Laurent, C. Henard, M. Papadakis, and A. Ventresque, ``PIT: a practical mutation testing tool for Java,'' in \emph{Proc. 25th Int. Symp. Software Testing and Analysis (ISSTA)}, 2016, pp. 449--452.
+
+\bibitem{jacoco} EclEmma Project, ``JaCoCo Java Code Coverage Library, version 0.8.11.'' [Online]. Available: \url{https://www.jacoco.org/jacoco/}
+
+\bibitem{lectures} N. Kahani, ``SYSC 4101/5105 Software Validation and Verification,'' Course lectures, Carleton University, Fall 2026.
+
+\bibitem{repo} Project repository. [Online]. Available: \url{https://github.com/ShantanuCarleton/automated-test-case-generation}
+
+\end{thebibliography}
+
+\end{document}
